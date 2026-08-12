@@ -1,0 +1,19 @@
+# Azure Terraform — production variable values
+# Copy to prod.tfvars and fill in real values. Never commit prod.tfvars.
+
+subscription_id = "00000000-0000-0000-0000-000000000000"
+
+azure_region = "eastus"
+
+hub_vnet_cidr        = "10.2.0.0/16"
+gateway_subnet_cidr  = "10.2.255.0/27"
+firewall_subnet_cidr = "10.2.254.0/26"
+
+# Run: az network express-route list-service-providers \
+#        --query "[?name=='Megaport'].peeringLocations[]" --output table
+er_peering_location = "Washington DC"
+
+er_bandwidth_mbps = 1000
+
+# Set via TF_VAR_bgp_auth_key env var rather than here
+# bgp_auth_key = "replace-with-strong-md5-key"

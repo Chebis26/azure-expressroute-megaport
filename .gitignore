@@ -6,6 +6,7 @@
 *.tfvars
 *.auto.tfvars
 !example.tfvars
+!*.tfvars.example
 override.tf
 override.tf.json
 *_override.tf

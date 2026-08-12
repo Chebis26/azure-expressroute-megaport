@@ -1,0 +1,23 @@
+# Megaport Terraform — production variable values
+# Copy to prod.tfvars and fill in real values. Never commit prod.tfvars.
+
+# Set via env vars rather than here:
+# export TF_VAR_megaport_access_key="..."
+# export TF_VAR_megaport_secret_key="..."
+
+prefix = "CORP"
+
+# Find PoP names at: https://www.megaport.com/megaport-enabled-locations/
+# Must match the Azure ExpressRoute peering location city
+megaport_pop_name = "Equinix DC2"
+
+port_speed_mbps      = 1000
+mcr_speed_mbps       = 1000
+vxc_rate_limit_mbps  = 500
+azure_vxc_rate_limit_mbps = 1000
+
+contract_term_months = 12
+
+# Populated after Phase 4 (az network express-route show → service_key)
+# Set via: export TF_VAR_azure_er_service_key="..."
+# azure_er_service_key = "..."
